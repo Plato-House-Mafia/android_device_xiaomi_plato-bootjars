@@ -1,0 +1,64 @@
+java_library {
+    name: "mediatek-common",
+    installable: true,
+    system_ext_specific: true,
+    use_generic_config: true,
+
+    srcs: ["//hardware/mediatek:plato-mediatek-common-sources"],
+}
+
+java_library {
+    name: "mediatek-telecom-common",
+    installable: true,
+    system_ext_specific: true,
+    use_generic_config: true,
+
+    srcs: ["//hardware/mediatek:plato-mediatek-telecom-common-sources"],
+}
+
+java_library {
+    name: "mediatek-telephony-common",
+    jarjar_rules: "ims.rules",
+    installable: true,
+    system_ext_specific: true,
+    use_generic_config: true,
+
+    srcs: ["//hardware/mediatek:plato-mediatek-telephony-common-sources"],
+
+    libs: [
+        "telephony-common",
+        "com.android.internal.telephony.flags.telephony-flags-aconfig-java-export",
+    ],
+}
+
+java_library {
+    name: "xiaomi-telephony-stub",
+    installable: true,
+    provides_uses_lib: "xiaomi-telephony-stub",
+    sdk_version: "system_current",
+    srcs: ["//hardware/xiaomi:plato-xiaomi-telephony-stub-sources"],
+}
+
+dex_import {
+    name: "mediatek-ims-base",
+    owner: "xiaomi",
+    jars: [
+        "mediatek-ims-base.jar",
+    ],
+}
+
+dex_import {
+    name: "mediatek-telephony-base",
+    owner: "xiaomi",
+    jars: [
+        "mediatek-telephony-base.jar",
+    ],
+}
+
+dex_import {
+    name: "camerax-vendor-extensions",
+    owner: "xiaomi",
+    jars: [
+        "camerax-vendor-extensions.jar",
+    ],
+}

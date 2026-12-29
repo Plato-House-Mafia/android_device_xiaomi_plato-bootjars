@@ -1,0 +1,1 @@
+rule com.android.internal.telephony.flags.FeatureFlags com.android.internal.hidden_from_bootclasspath.com.android.internal.telephony.flags.FeatureFlags
